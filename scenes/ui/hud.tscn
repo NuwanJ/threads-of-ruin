@@ -1,0 +1,370 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_taint.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_heart.png" id="3"]
+
+[sub_resource type="GDScript" id="GDScript_cursor_threads"]
+script/source = "extends Control
+
+func _draw() -> void:
+	var mpos: Vector2 = get_viewport().get_mouse_position()
+	var channelling: bool = GameState.is_channelling
+	var threads: Array[int] = GameState.selected_threads
+
+	if not channelling and threads.is_empty():
+		return
+
+	if channelling:
+		draw_arc(mpos, 22.0, 0.0, TAU, 24, Color(0.95, 0.84, 0.56, 0.45), 1.8, true)
+
+	var slot_offsets: Array[Vector2] = [Vector2(-18, -32), Vector2(18, -32)]
+	for i in range(2):
+		var pos: Vector2 = mpos + slot_offsets[i]
+		draw_circle(pos, 11.0, Color(0.05, 0.07, 0.12, 0.82))
+		if i < threads.size():
+			var col: Color = GameState.get_thread_color(threads[i])
+			draw_circle(pos, 8.2, col)
+			draw_arc(pos, 11.0, 0.0, TAU, 16, col.lightened(0.3), 2.2, true)
+		else:
+			draw_arc(pos, 10.5, 0.0, TAU, 16, Color(0.75, 0.78, 0.88, 0.45), 1.6, true)
+
+	if threads.size() == 2:
+		var wid: String = GameState.get_weave_id(threads[0], threads[1])
+		var wname: String = GameState.get_weave_display_name(wid)
+		if not wname.is_empty():
+			var font: Font = UITheme.get_bold_font()
+			var text_pos: Vector2 = mpos + Vector2(-48, -48)
+			draw_string_outline(font, text_pos, wname, HORIZONTAL_ALIGNMENT_CENTER, 96, 13, 3, Color(0, 0, 0, 0.9))
+			draw_string(font, text_pos, wname, HORIZONTAL_ALIGNMENT_CENTER, 96, 13, Color(1.0, 0.95, 0.84, 0.98))
+"
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+
+[node name="TaintVignette" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="ShiverOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.74, 0.86, 1, 0)
+
+[node name="CursorThreads" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = SubResource("GDScript_cursor_threads")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="TopBar" type="HBoxContainer" parent="RootMargin"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="HealthPanel" type="PanelContainer" parent="RootMargin/TopBar"]
+custom_minimum_size = Vector2(236, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HealthCol" type="VBoxContainer" parent="RootMargin/TopBar/HealthPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="RootMargin/TopBar/HealthPanel/HealthCol"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="HeartIcon" type="TextureRect" parent="RootMargin/TopBar/HealthPanel/HealthCol/HeaderRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthLabel" type="Label" parent="RootMargin/TopBar/HealthPanel/HealthCol/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "HEALTH"
+theme_override_font_sizes/font_size = 14
+
+[node name="HealthValue" type="Label" parent="RootMargin/TopBar/HealthPanel/HealthCol/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "100 / 100"
+
+[node name="HealthBar" type="ProgressBar" parent="RootMargin/TopBar/HealthPanel/HealthCol"]
+custom_minimum_size = Vector2(204, 16)
+layout_mode = 2
+mouse_filter = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="LeftSpacer" type="Control" parent="RootMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CenterPanel" type="PanelContainer" parent="RootMargin/TopBar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CenterRow" type="VBoxContainer" parent="RootMargin/TopBar/CenterPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="WaveLabel" type="Label" parent="RootMargin/TopBar/CenterPanel/CenterRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "Wave 1 / 3"
+horizontal_alignment = 1
+
+[node name="VillagersLabel" type="Label" parent="RootMargin/TopBar/CenterPanel/CenterRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "Villagers: 3 / 3"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="RootMargin/TopBar/CenterPanel/CenterRow"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="RightSpacer" type="Control" parent="RootMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TaintPanel" type="PanelContainer" parent="RootMargin/TopBar"]
+custom_minimum_size = Vector2(236, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TaintCol" type="VBoxContainer" parent="RootMargin/TopBar/TaintPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="RootMargin/TopBar/TaintPanel/TaintCol"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TaintIcon" type="TextureRect" parent="RootMargin/TopBar/TaintPanel/TaintCol/HeaderRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TaintTitle" type="Label" parent="RootMargin/TopBar/TaintPanel/TaintCol/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "TAINT"
+theme_override_font_sizes/font_size = 14
+
+[node name="TaintValue" type="Label" parent="RootMargin/TopBar/TaintPanel/TaintCol/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "0%"
+
+[node name="TaintBar" type="ProgressBar" parent="RootMargin/TopBar/TaintPanel/TaintCol"]
+custom_minimum_size = Vector2(204, 16)
+layout_mode = 2
+mouse_filter = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="BannerContainer" type="MarginContainer" parent="RootMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 122
+
+[node name="BannerPanel" type="PanelContainer" parent="RootMargin/BannerContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BannerCol" type="VBoxContainer" parent="RootMargin/BannerContainer/BannerPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="BannerTitle" type="Label" parent="RootMargin/BannerContainer/BannerPanel/BannerCol"]
+layout_mode = 2
+mouse_filter = 2
+text = "Wave 1"
+horizontal_alignment = 1
+
+[node name="BannerSub" type="Label" parent="RootMargin/BannerContainer/BannerPanel/BannerCol"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="BottomHint" type="CenterContainer" parent="RootMargin"]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="HintPanel" type="PanelContainer" parent="RootMargin/BottomHint"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HintLabel" type="Label" parent="RootMargin/BottomHint/HintPanel"]
+layout_mode = 2
+mouse_filter = 2
+text = "WASD Move  •  RMB Staff  •  Space/Shift Toggle Channel  •  [1/2/3 or Q/E/R] ×2 + LMB Cast"
+horizontal_alignment = 1
+
+[node name="EndOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.8)
+
+[node name="CenterBox" type="CenterContainer" parent="EndOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndPanel" type="PanelContainer" parent="EndOverlay/CenterBox"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+
+[node name="EndCol" type="VBoxContainer" parent="EndOverlay/CenterBox/EndPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="EndTitle" type="Label" parent="EndOverlay/CenterBox/EndPanel/EndCol"]
+layout_mode = 2
+text = "Dawn Breaks"
+horizontal_alignment = 1
+
+[node name="EndReason" type="Label" parent="EndOverlay/CenterBox/EndPanel/EndCol"]
+layout_mode = 2
+text = "You survived the night."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EndStats" type="Label" parent="EndOverlay/CenterBox/EndPanel/EndCol"]
+layout_mode = 2
+text = "Stats"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ButtonRow" type="HBoxContainer" parent="EndOverlay/CenterBox/EndPanel/EndCol"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="NextLevelButton" type="Button" parent="EndOverlay/CenterBox/EndPanel/EndCol/ButtonRow"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "Continue to The Ford"
+
+[node name="RestartButton" type="Button" parent="EndOverlay/CenterBox/EndPanel/EndCol/ButtonRow"]
+layout_mode = 2
+focus_mode = 0
+text = "Play Again"
+
+[node name="TitleButton" type="Button" parent="EndOverlay/CenterBox/EndPanel/EndCol/ButtonRow"]
+layout_mode = 2
+focus_mode = 0
+text = "Title Screen"
+
+[node name="GroveChoiceOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.06, 0.82)
+
+[node name="CenterBox" type="CenterContainer" parent="GroveChoiceOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ChoicePanel" type="PanelContainer" parent="GroveChoiceOverlay/CenterBox"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="ChoiceCol" type="VBoxContainer" parent="GroveChoiceOverlay/CenterBox/ChoicePanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ChoiceTitle" type="Label" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
+layout_mode = 2
+text = "Edge of the Ancient Grove"
+horizontal_alignment = 1
+
+[node name="ChoiceDesc" type="Label" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
+layout_mode = 2
+text = "Behind you on the ruined hillside, fleeing villagers cry out as Gnarlhorns close in.\n\nStep inside the Ancient Grove and you will be safe forever — neither the beasts nor the Taint can follow, yet the Source will fall silent.\n\nOr turn back and face one last onslaught to save them."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ChoiceRow" type="HBoxContainer" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="EnterGroveButton" type="Button" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow"]
+layout_mode = 2
+focus_mode = 0
+text = "Enter the Grove (Refuge)"
+
+[node name="TurnBackButton" type="Button" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow"]
+layout_mode = 2
+focus_mode = 0
+text = "Turn Back & Save Them"

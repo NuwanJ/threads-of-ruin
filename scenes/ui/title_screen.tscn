@@ -1,0 +1,270 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/snow_ground.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/corin_ref.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gnarlhorn_ref.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/props/lantern_post.png" id="5"]
+
+[node name="TitleScreen" type="Control" groups=["pf_scene"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="SnowBg" type="TextureRect" parent="."]
+modulate = Color(0.22, 0.28, 0.44, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="VignetteTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.09, 0.62)
+
+[node name="ArtStage" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CorinArt" type="TextureRect" parent="ArtStage"]
+modulate = Color(0.95, 0.92, 0.88, 0.9)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -345.0
+offset_right = 290.0
+offset_bottom = -14.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GnarlhornArt" type="TextureRect" parent="ArtStage"]
+modulate = Color(0.82, 0.86, 0.96, 0.88)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -335.0
+offset_top = -370.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="LanternArt" type="TextureRect" parent="ArtStage"]
+modulate = Color(1, 0.94, 0.82, 0.85)
+layout_mode = 1
+anchors_preset = 0
+offset_left = 26.0
+offset_top = 22.0
+offset_right = 128.0
+offset_bottom = 214.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="HeaderCol" type="VBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TitleLabel" type="Label" parent="Margin/VBox/HeaderCol"]
+layout_mode = 2
+text = "THREADS OF RUIN"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Margin/VBox/HeaderCol"]
+layout_mode = 2
+text = "CHOOSE DIFFICULTY & MISSION"
+horizontal_alignment = 1
+
+[node name="ContentCol" type="VBoxContainer" parent="Margin/VBox"]
+custom_minimum_size = Vector2(890, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="DifficultyPanel" type="PanelContainer" parent="Margin/VBox/ContentCol"]
+layout_mode = 2
+
+[node name="DiffCol" type="VBoxContainer" parent="Margin/VBox/ContentCol/DifficultyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DiffRow" type="HBoxContainer" parent="Margin/VBox/ContentCol/DifficultyPanel/DiffCol"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="DiffHeading" type="Label" parent="Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow"]
+layout_mode = 2
+text = "DIFFICULTY"
+
+[node name="SoldierButton" type="Button" parent="Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow"]
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+text = "Soldier (Easy)"
+
+[node name="DedicatedButton" type="Button" parent="Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow"]
+custom_minimum_size = Vector2(205, 38)
+layout_mode = 2
+text = "Dedicated (Normal)"
+
+[node name="AshwardenButton" type="Button" parent="Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow"]
+custom_minimum_size = Vector2(205, 38)
+layout_mode = 2
+text = "Ashwarden (Hard)"
+
+[node name="DiffDesc" type="Label" parent="Margin/VBox/ContentCol/DifficultyPanel/DiffCol"]
+layout_mode = 2
+text = "Balanced survival  •  1.0× enemy damage  •  Standard pace & waves"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MissionsRow" type="HBoxContainer" parent="Margin/VBox/ContentCol"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Mission1Card" type="PanelContainer" parent="Margin/VBox/ContentCol/MissionsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Mission1Col" type="VBoxContainer" parent="Margin/VBox/ContentCol/MissionsRow/Mission1Card"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TagLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission1Card/Mission1Col"]
+layout_mode = 2
+text = "MISSION 1"
+
+[node name="NameLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission1Card/Mission1Col"]
+layout_mode = 2
+text = "Frostfall"
+
+[node name="DescLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission1Card/Mission1Col"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Defend the three villagers sheltering by the barn through three waves of Gnarlhorns."
+autowrap_mode = 3
+
+[node name="PlayButton" type="Button" parent="Margin/VBox/ContentCol/MissionsRow/Mission1Card/Mission1Col"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Play Mission 1"
+
+[node name="Mission2Card" type="PanelContainer" parent="Margin/VBox/ContentCol/MissionsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Mission2Col" type="VBoxContainer" parent="Margin/VBox/ContentCol/MissionsRow/Mission2Card"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TagLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission2Card/Mission2Col"]
+layout_mode = 2
+text = "MISSION 2"
+
+[node name="NameLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission2Card/Mission2Col"]
+layout_mode = 2
+text = "The Ford"
+
+[node name="DescLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission2Card/Mission2Col"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Cross the dark forest and river to reach the ford while evading or slaying the Duskblade and its linked Gnarlhorn packs."
+autowrap_mode = 3
+
+[node name="PlayButton" type="Button" parent="Margin/VBox/ContentCol/MissionsRow/Mission2Card/Mission2Col"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Play Mission 2"
+
+[node name="Mission3Card" type="PanelContainer" parent="Margin/VBox/ContentCol/MissionsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Mission3Col" type="VBoxContainer" parent="Margin/VBox/ContentCol/MissionsRow/Mission3Card"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TagLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission3Card/Mission3Col"]
+layout_mode = 2
+text = "MISSION 3"
+
+[node name="NameLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission3Card/Mission3Col"]
+layout_mode = 2
+text = "The Ancient Grove"
+
+[node name="DescLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission3Card/Mission3Col"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Cross the ruined hillside to the Ancient Grove while evading the Scarlet Binder's invisible weaves and pursuing foes."
+autowrap_mode = 3
+
+[node name="PlayButton" type="Button" parent="Margin/VBox/ContentCol/MissionsRow/Mission3Card/Mission3Col"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Play Mission 3"
+
+[node name="InfoPanel" type="PanelContainer" parent="Margin/VBox/ContentCol"]
+layout_mode = 2
+
+[node name="InfoCol" type="VBoxContainer" parent="Margin/VBox/ContentCol/InfoPanel"]
+layout_mode = 2
+
+[node name="ControlsRich" type="RichTextLabel" parent="Margin/VBox/ContentCol/InfoPanel/InfoCol"]
+custom_minimum_size = Vector2(850, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false

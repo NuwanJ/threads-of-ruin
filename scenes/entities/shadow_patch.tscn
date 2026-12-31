@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/shadow_patch.gd" id="1"]
+
+[node name="ShadowPatch" type="Node2D" groups=["pf_entity", "shadow_patches"]]
+z_index = -6
+script = ExtResource("1")

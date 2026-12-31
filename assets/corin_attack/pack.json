@@ -1,0 +1,56 @@
+{
+  "corin_attack": {
+    "files": [
+      {
+        "type": "image",
+        "key": "corin_attack__f000",
+        "url": "assets/corin_attack/frame_000.png"
+      },
+      {
+        "type": "image",
+        "key": "corin_attack__f001",
+        "url": "assets/corin_attack/frame_001.png"
+      },
+      {
+        "type": "image",
+        "key": "corin_attack__f002",
+        "url": "assets/corin_attack/frame_002.png"
+      },
+      {
+        "type": "image",
+        "key": "corin_attack__f003",
+        "url": "assets/corin_attack/frame_003.png"
+      },
+      {
+        "type": "image",
+        "key": "corin_attack__f004",
+        "url": "assets/corin_attack/frame_004.png"
+      },
+      {
+        "type": "image",
+        "key": "corin_attack__f005",
+        "url": "assets/corin_attack/frame_005.png"
+      },
+      {
+        "type": "image",
+        "key": "corin_attack__f006",
+        "url": "assets/corin_attack/frame_006.png"
+      },
+      {
+        "type": "image",
+        "key": "corin_attack__f007",
+        "url": "assets/corin_attack/frame_007.png"
+      },
+      {
+        "type": "image",
+        "key": "corin_attack__f008",
+        "url": "assets/corin_attack/frame_008.png"
+      },
+      {
+        "type": "animation",
+        "key": "corin_attack__anims",
+        "url": "assets/corin_attack/animation.json"
+      }
+    ]
+  }
+}
