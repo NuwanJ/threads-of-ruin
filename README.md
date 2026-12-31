@@ -1,3 +1,5 @@
+[![Deploy web build](https://github.com/NuwanJ/threads-of-ruin/actions/workflows/deploy-web.yml/badge.svg)](https://github.com/NuwanJ/threads-of-ruin/actions/workflows/deploy-web.yml)
+
 # Threads of Ruin
 
 A 2D action survival game made with Godot 4.5. You play Rand al'Thor, who fights
