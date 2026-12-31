@@ -72,6 +72,15 @@ not work. To test it locally, run this command and open <http://localhost:8000>:
 python3 -m http.server 8000 --bind 127.0.0.1 --directory build/web
 ```
 
+## Deploy to GitHub Pages
+
+Each push to `main` runs [deploy-web.yml](.github/workflows/deploy-web.yml),
+which exports the web version and publishes it to GitHub Pages. You can also
+start it from the **Actions** tab.
+
+Before the first run, open **Settings > Pages** in the GitHub repository and set
+**Source** to **GitHub Actions**.
+
 ## Project structure
 
 | Path | Contents |

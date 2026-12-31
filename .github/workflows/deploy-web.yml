@@ -1,0 +1,64 @@
+name: Deploy web build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Let a running deployment finish; only the newest queued run follows it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: 4.5.2-stable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Godot and export templates
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.local/bin/godot
+            ~/.local/share/godot/export_templates
+          key: godot-web-${{ runner.os }}-${{ env.GODOT_VERSION }}
+
+      - name: Install Godot and web export templates
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          name="Godot_v${GODOT_VERSION}_linux.x86_64"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${name}.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          install -D "$RUNNER_TEMP/$name" "$HOME/.local/bin/godot"
+          make install GODOT="$HOME/.local/bin/godot" \
+            TEMPLATES="$HOME/.local/share/godot/export_templates"
+
+      - name: Export web version
+        run: make export GODOT="$HOME/.local/bin/godot"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
