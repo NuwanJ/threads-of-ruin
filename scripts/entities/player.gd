@@ -112,7 +112,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 
-	# Ensure channelling turns off if silenced or inside the Stedding
+	# Ensure channelling turns off if silenced or inside the stedding
 	if GameState.is_channelling and not GameState.can_channel():
 		GameState.set_channelling(false)
 

@@ -36,7 +36,7 @@ func _ready() -> void:
 	_update_objective_hud()
 	GameState.show_banner(
 		"Level 2: %s" % level_title,
-		"Cross the dark forest and reach the ford on the far bank of the river.",
+		"Cross the dark forest and reach the far bank of the River Taren.",
 		4.0
 	)
 
@@ -138,8 +138,8 @@ func _complete_ford_crossing() -> void:
 	AudioManager.play_sfx("stedding_chime", -1.5, 0.03)
 	GameState.trigger_game_over(
 		true,
-		"Rand crosses the shallow ford into the far bank, leaving the shadow-haunted forest behind.",
-		"The Ford Crossed"
+		"Rand crosses the shallows of the Taren to the far bank, leaving the shadow-haunted forest behind.",
+		"The Taren Crossed"
 	)
 
 
@@ -163,7 +163,7 @@ func _update_objective_hud() -> void:
 	var dist_str: String = ""
 	if is_instance_valid(player) and is_instance_valid(ford_goal):
 		var meters: int = maxi(0, int(round(player.global_position.distance_to(ford_goal.global_position) / 14.0)))
-		dist_str = "Ford East: %dm  •  Myrddraal: %d" % [meters, _myrddraal_alive]
+		dist_str = "Far Bank East: %dm  •  Myrddraal: %d" % [meters, _myrddraal_alive]
 	GameState.update_objective("Level 2 — Taren Ferry", dist_str)
 
 

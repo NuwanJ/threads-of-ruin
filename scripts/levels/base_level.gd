@@ -142,7 +142,7 @@ func _start_next_wave() -> void:
 	_wave_idx += 1
 	if _wave_idx >= wave_sizes.size():
 		if _villagers_alive >= 1:
-			GameState.trigger_game_over(true, "Dawn breaks over Winternight. %d of %d villagers survived." % [_villagers_alive, _villagers_total])
+			GameState.trigger_game_over(true, "Dawn breaks over Emond's Field. %d of %d villagers survived." % [_villagers_alive, _villagers_total])
 		return
 
 	_waiting_for_next_wave = false
@@ -201,7 +201,7 @@ func _on_trolloc_died(_enemy: Node2D, was_illusion: bool) -> void:
 	if _alive_real_in_wave <= 0 and _to_spawn_in_wave <= 0 and not GameState.is_game_over:
 		if _wave_idx + 1 >= wave_sizes.size():
 			if _villagers_alive >= 1:
-				GameState.trigger_game_over(true, "Dawn breaks over Winternight. %d of %d villagers survived." % [_villagers_alive, _villagers_total])
+				GameState.trigger_game_over(true, "Dawn breaks over Emond's Field. %d of %d villagers survived." % [_villagers_alive, _villagers_total])
 		else:
 			_waiting_for_next_wave = true
 			_rest_timer = wave_rest_duration

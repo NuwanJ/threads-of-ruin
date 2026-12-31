@@ -228,13 +228,13 @@ func _execute_invisible_weave(player: Node2D) -> void:
 	if GameState.red_sister_hits >= 3:
 		GameState.trigger_game_over(
 			false,
-			"The Red Sister's invisible coils lock tight around Rand. Captured before he could reach the Stedding.",
+			"The Red Sister's invisible coils lock tight around Rand. Captured before he could reach the stedding.",
 			"Captured"
 		)
 	else:
 		GameState.show_banner(
 			"Shielded from the Source!",
-			"Cannot channel for 4 seconds  •  Red Sister Strikes: %d / 3" % GameState.red_sister_hits,
+			"Cannot channel for 4 seconds  •  Times Shielded: %d / 3" % GameState.red_sister_hits,
 			2.6
 		)
 

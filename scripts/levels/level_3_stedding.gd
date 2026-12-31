@@ -50,7 +50,7 @@ func _ready() -> void:
 	_update_objective_hud()
 	GameState.show_banner(
 		"Level 3: %s" % level_title,
-		"Cross the ruined hillside to the Stedding. Duck behind stone ruins when you feel the chill.",
+		"Cross the ruined hillside to the stedding. Duck behind stone ruins when you feel the chill.",
 		4.4
 	)
 
@@ -231,7 +231,7 @@ func _check_last_stand_victory() -> void:
 		if GameState.taint < 75.0:
 			GameState.trigger_game_over(
 				true,
-				"The final onslaught breaks against Rand's weaves. %d of %d villagers reach the Stedding alive — and Rand still holds fast to his mind." % [_villagers_alive, _villagers_total],
+				"The final onslaught breaks against Rand's weaves. %d of %d villagers reach the stedding alive — and Rand still holds fast to his mind." % [_villagers_alive, _villagers_total],
 				"Ending: Protector"
 			)
 		else:
@@ -260,7 +260,7 @@ func _process(delta: float) -> void:
 
 	GameState.elapsed_time += delta
 
-	# Inside the Stedding, the Source does not work
+	# Inside the stedding, the Source does not work
 	if is_instance_valid(player):
 		GameState.set_in_stedding(player.global_position.x >= stedding_edge_x)
 
@@ -278,7 +278,7 @@ func _update_objective_hud() -> void:
 		var dist_str: String = ""
 		if is_instance_valid(player):
 			var meters: int = maxi(0, int(round((stedding_edge_x - player.global_position.x) / 14.0)))
-			dist_str = "Stedding East: %dm  •  Red Sister Strikes: %d / 3" % [meters, GameState.red_sister_hits]
+			dist_str = "Stedding East: %dm  •  Times Shielded: %d / 3" % [meters, GameState.red_sister_hits]
 		GameState.update_objective("Level 3 — The Stedding", dist_str)
 
 

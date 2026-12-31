@@ -20,11 +20,11 @@ Asha'man (hard).
 | Move | WASD or arrow keys |
 | Aim | Mouse |
 | Staff strike | Right mouse button |
-| Toggle channelling | Space or Shift |
+| Toggle channeling | Space or Shift |
 | Select fire / air / earth thread | `1` / `2` / `3` or `Q` / `E` / `R` |
 | Cast weave | Left mouse button |
 
-To cast, start channelling, select two threads, then press the left mouse button.
+To cast, start channeling, select two threads, then press the left mouse button.
 
 | Threads | Weave |
 | --- | --- |

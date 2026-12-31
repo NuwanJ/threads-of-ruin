@@ -350,7 +350,7 @@ horizontal_alignment = 1
 
 [node name="ChoiceDesc" type="Label" parent="SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
 layout_mode = 2
-text = "Behind you on the ruined hillside, fleeing villagers cry out as Trollocs close in.\n\nStep inside the Stedding and you will be safe forever — neither the beasts nor the Taint can follow, yet the Source will fall silent.\n\nOr turn back and face one last onslaught to save them."
+text = "Behind you on the ruined hillside, fleeing villagers cry out as Trollocs close in.\n\nStep inside the stedding and you will be safe forever — neither the beasts nor the Taint can follow, yet the Source will fall silent.\n\nOr turn back and face one last onslaught to save them."
 horizontal_alignment = 1
 autowrap_mode = 3
 
