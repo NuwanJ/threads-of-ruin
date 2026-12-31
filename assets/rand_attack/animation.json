@@ -1,0 +1,62 @@
+{
+  "anims": [
+    {
+      "key": "rand_attack",
+      "type": "frame",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        {
+          "key": "rand_attack__f000",
+          "frame": "__BASE"
+        },
+        {
+          "key": "rand_attack__f001",
+          "frame": "__BASE"
+        },
+        {
+          "key": "rand_attack__f002",
+          "frame": "__BASE"
+        },
+        {
+          "key": "rand_attack__f003",
+          "frame": "__BASE"
+        },
+        {
+          "key": "rand_attack__f004",
+          "frame": "__BASE"
+        },
+        {
+          "key": "rand_attack__f005",
+          "frame": "__BASE"
+        },
+        {
+          "key": "rand_attack__f006",
+          "frame": "__BASE"
+        },
+        {
+          "key": "rand_attack__f007",
+          "frame": "__BASE"
+        },
+        {
+          "key": "rand_attack__f008",
+          "frame": "__BASE"
+        }
+      ]
+    }
+  ],
+  "textureSize": [
+    256,
+    128
+  ],
+  "contentBox": [
+    43,
+    6,
+    213,
+    124
+  ],
+  "origin": [
+    0.5,
+    0.9688
+  ]
+}

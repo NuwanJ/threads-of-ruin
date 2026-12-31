@@ -1,17 +1,17 @@
 # Threads of Ruin
 
-A 2D action survival game made with Godot 4.5. You play Corin Hale, who fights
+A 2D action survival game made with Godot 4.5. You play Rand al'Thor, who fights
 with a staff and weaves fire, air and earth drawn from the Source. Every weave
-adds Taint, and at 100% Taint Corin's mind breaks.
+adds Taint, and at 100% Taint Rand's mind breaks.
 
 ## Missions
 
-1. **Frostfall**: defend three villagers through waves of Gnarlhorns.
-2. **The Ford**: cross the forest and river while the Duskblade hunts you.
-3. **The Ancient Grove**: reach the grove while evading the Scarlet Binder.
+1. **Winternight**: defend three villagers through waves of Trollocs.
+2. **Taren Ferry**: cross the forest and river while the Myrddraal hunts you.
+3. **The Stedding**: reach the stedding while evading the Red Sister.
 
 There are three difficulty levels: Soldier (easy), Dedicated (normal) and
-Ashwarden (hard).
+Asha'man (hard).
 
 ## Controls
 

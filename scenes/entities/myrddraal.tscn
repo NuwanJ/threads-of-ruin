@@ -1,0 +1,70 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/myrddraal.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_oval.png" id="2"]
+
+[sub_resource type="GDScript" id="GDScript_telegraph"]
+script/source = "extends Node2D
+
+var progress: float = 0.0
+var aim_dir: Vector2 = Vector2.RIGHT
+
+func _draw() -> void:
+	var ang: float = aim_dir.angle()
+	var reach: float = 92.0
+	var half_arc: float = 0.85
+	draw_arc(Vector2.ZERO, reach, ang - half_arc, ang + half_arc, 20, Color(0.85, 0.25, 0.35, 0.45 + 0.45 * progress), 4.5 + 4.0 * progress, true)
+	draw_arc(Vector2.ZERO, reach * progress, ang - half_arc, ang + half_arc, 16, Color(0.75, 0.78, 0.95, 0.4 + 0.4 * progress), 3.0, true)
+"
+
+[sub_resource type="GDScript" id="GDScript_links"]
+script/source = "extends Node2D
+
+func _draw() -> void:
+	var owner_db: Node2D = get_parent() as Node2D
+	if owner_db == null or not owner_db.has_method('is_alive') or not owner_db.is_alive():
+		return
+	# Subtle cold gaze aura ring when player is within gaze range
+	if owner_db.get('_gaze_active'):
+		draw_arc(Vector2.ZERO, float(owner_db.get('gaze_range')), 0.0, TAU, 36, Color(0.55, 0.62, 0.90, 0.22), 2.0, true)
+	# Faint dark link lines to linked pack — visible ONLY while channelling the Source
+	if not GameState.is_channelling:
+		return
+	var pack: Array = owner_db.get('linked_pack')
+	if pack == null:
+		return
+	var origin_pt := Vector2(0, -48)
+	for member in pack:
+		if is_instance_valid(member) and member.is_inside_tree() and member.has_method('is_alive') and member.is_alive():
+			var end_pt: Vector2 = to_local(member.global_position + Vector2(0, -44))
+			draw_line(origin_pt, end_pt, Color(0.52, 0.44, 0.72, 0.26), 5.0, true)
+			draw_line(origin_pt, end_pt, Color(0.03, 0.02, 0.07, 0.78), 2.2, true)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_myrddraal"]
+radius = 18.0
+
+[node name="Myrddraal" type="CharacterBody2D" groups=["myrddraal", "enemies", "pf_entity"]]
+collision_layer = 8
+collision_mask = 11
+script = ExtResource("1")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 4)
+scale = Vector2(0.68, 0.48)
+texture = ExtResource("2")
+
+[node name="LinkDrawer" type="Node2D" parent="."]
+z_index = 14
+script = SubResource("GDScript_links")
+
+[node name="WindupTelegraph" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, -10)
+script = SubResource("GDScript_telegraph")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_myrddraal")

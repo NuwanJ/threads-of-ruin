@@ -9,7 +9,7 @@ extends Control
 @onready var difficulty_buttons: Array[Button] = [
 	$Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow/SoldierButton,
 	$Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow/DedicatedButton,
-	$Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow/AshwardenButton,
+	$Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow/AshamanButton,
 ]
 
 @onready var mission_cards: Array[PanelContainer] = [

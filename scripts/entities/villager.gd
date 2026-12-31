@@ -17,8 +17,8 @@ var _disguise_timer: float = 3.0
 var _is_disguised: bool = false
 var _villager_frames: SpriteFrames = null
 var _villager_meta: Dictionary = {}
-var _gnarlhorn_frames: SpriteFrames = null
-var _gnarlhorn_meta: Dictionary = {}
+var _trolloc_frames: SpriteFrames = null
+var _trolloc_meta: Dictionary = {}
 var _shader_mat: ShaderMaterial = null
 var _outline_target: float = 0.0
 var _outline_current: float = 0.0
@@ -47,11 +47,11 @@ func _setup_animations() -> void:
 	_villager_meta = v_built["meta"]
 
 	var g_specs: Array[Dictionary] = [
-		{"name": "walk", "folder": "gnarlhorn_walk", "loop": true, "default_fps": 8.0},
+		{"name": "walk", "folder": "trolloc_walk", "loop": true, "default_fps": 8.0},
 	]
-	var g_built: Dictionary = AnimLoader.build_sprite_frames(g_specs, "res://assets/sprites/gnarlhorn_idle.png")
-	_gnarlhorn_frames = g_built["sprite_frames"]
-	_gnarlhorn_meta = g_built["meta"]
+	var g_built: Dictionary = AnimLoader.build_sprite_frames(g_specs, "res://assets/sprites/trolloc_idle.png")
+	_trolloc_frames = g_built["sprite_frames"]
+	_trolloc_meta = g_built["meta"]
 
 
 func _setup_shader() -> void:
@@ -74,8 +74,8 @@ func _on_taint_changed(taint: float) -> void:
 func _apply_appearance(disguised: bool) -> void:
 	_is_disguised = disguised
 	if _is_disguised:
-		sprite.sprite_frames = _gnarlhorn_frames
-		AnimLoader.apply_anim_offset(sprite, _gnarlhorn_meta, "walk")
+		sprite.sprite_frames = _trolloc_frames
+		AnimLoader.apply_anim_offset(sprite, _trolloc_meta, "walk")
 		sprite.play("walk")
 		sprite.speed_scale = 0.35
 		_outline_target = 1.0 if GameState.is_channelling else 0.0
@@ -85,7 +85,7 @@ func _apply_appearance(disguised: bool) -> void:
 		sprite.play("idle")
 		sprite.speed_scale = 1.0
 		_outline_target = 0.0
-	# Villagers ALWAYS cast a shadow, even when hallucinated as Gnarlhorns
+	# Villagers ALWAYS cast a shadow, even when hallucinated as Trollocs
 	shadow.visible = true
 
 
@@ -109,7 +109,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 
-	# At 75+ Taint, villagers sometimes visually appear as Gnarlhorns
+	# At 75+ Taint, villagers sometimes visually appear as Trollocs
 	if GameState.taint >= 75.0:
 		_disguise_timer -= delta
 		if _disguise_timer <= 0.0:
@@ -117,7 +117,7 @@ func _physics_process(delta: float) -> void:
 			var chance: float = 0.65 if GameState.taint >= 88.0 else 0.48
 			_apply_appearance(randf() < chance)
 
-	# Nervous huddled pacing near the barn — never approaches or attacks Corin
+	# Nervous huddled pacing near the barn — never approaches or attacks Rand
 	_wander_timer -= delta
 	if _wander_timer <= 0.0:
 		_wander_timer = randf_range(2.2, 4.5)

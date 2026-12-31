@@ -1,0 +1,76 @@
+{
+  "myrddraal_attack": {
+    "files": [
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f000",
+        "url": "assets/myrddraal_attack/frame_000.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f001",
+        "url": "assets/myrddraal_attack/frame_001.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f002",
+        "url": "assets/myrddraal_attack/frame_002.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f003",
+        "url": "assets/myrddraal_attack/frame_003.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f004",
+        "url": "assets/myrddraal_attack/frame_004.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f005",
+        "url": "assets/myrddraal_attack/frame_005.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f006",
+        "url": "assets/myrddraal_attack/frame_006.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f007",
+        "url": "assets/myrddraal_attack/frame_007.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f008",
+        "url": "assets/myrddraal_attack/frame_008.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f009",
+        "url": "assets/myrddraal_attack/frame_009.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f010",
+        "url": "assets/myrddraal_attack/frame_010.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f011",
+        "url": "assets/myrddraal_attack/frame_011.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_attack__f012",
+        "url": "assets/myrddraal_attack/frame_012.png"
+      },
+      {
+        "type": "animation",
+        "key": "myrddraal_attack__anims",
+        "url": "assets/myrddraal_attack/animation.json"
+      }
+    ]
+  }
+}

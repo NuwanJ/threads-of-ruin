@@ -1,7 +1,7 @@
 class_name BaseLevel
 extends Node2D
 
-@export var level_title: String = "Frostfall"
+@export var level_title: String = "Winternight"
 @export var wave_sizes: Array[int] = [4, 6, 8]
 @export var wave_spawn_intervals: Array[float] = [3.6, 3.2, 2.8]
 @export var wave_rest_duration: float = 5.0
@@ -15,7 +15,7 @@ extends Node2D
 @onready var night_modulate: CanvasModulate = $NightModulate
 @onready var snow_layer: Node2D = $SnowCanvas/SnowOverlay
 
-var _gnarlhorn_scene: PackedScene = preload("res://scenes/entities/gnarlhorn.tscn")
+var _trolloc_scene: PackedScene = preload("res://scenes/entities/trolloc.tscn")
 var _wave_idx: int = -1
 var _to_spawn_in_wave: int = 0
 var _alive_real_in_wave: int = 0
@@ -132,7 +132,7 @@ func _update_waves(delta: float) -> void:
 	if _to_spawn_in_wave > 0:
 		_spawn_timer -= delta
 		if _spawn_timer <= 0.0:
-			_spawn_gnarlhorn(false)
+			_spawn_trolloc(false)
 			_to_spawn_in_wave -= 1
 			var interval: float = wave_spawn_intervals[clampi(_wave_idx, 0, wave_spawn_intervals.size() - 1)]
 			_spawn_timer = interval * randf_range(0.85, 1.15)
@@ -142,7 +142,7 @@ func _start_next_wave() -> void:
 	_wave_idx += 1
 	if _wave_idx >= wave_sizes.size():
 		if _villagers_alive >= 1:
-			GameState.trigger_game_over(true, "Dawn breaks over Frostfall. %d of %d villagers survived." % [_villagers_alive, _villagers_total])
+			GameState.trigger_game_over(true, "Dawn breaks over Winternight. %d of %d villagers survived." % [_villagers_alive, _villagers_total])
 		return
 
 	_waiting_for_next_wave = false
@@ -151,7 +151,7 @@ func _start_next_wave() -> void:
 	_spawn_timer = 0.4
 	GameState.update_wave_status(_wave_idx + 1, wave_sizes.size(), _alive_real_in_wave)
 	AudioManager.play_sfx("wave_horn", -2.0, 0.04)
-	GameState.show_banner("Wave %d of %d" % [_wave_idx + 1, wave_sizes.size()], "%d Gnarlhorns emerge from the dark." % _to_spawn_in_wave, 3.0)
+	GameState.show_banner("Wave %d of %d" % [_wave_idx + 1, wave_sizes.size()], "%d Trollocs emerge from the dark." % _to_spawn_in_wave, 3.0)
 
 
 func _update_taint_illusions(delta: float) -> void:
@@ -163,15 +163,15 @@ func _update_taint_illusions(delta: float) -> void:
 	_illusion_timer -= delta
 	if _illusion_timer <= 0.0:
 		_illusion_timer = randf_range(6.0, 10.0) if GameState.taint < 75.0 else randf_range(4.2, 7.5)
-		_spawn_gnarlhorn(true)
+		_spawn_trolloc(true)
 
 
-func _spawn_gnarlhorn(is_illusion: bool) -> void:
+func _spawn_trolloc(is_illusion: bool) -> void:
 	var spawn_pos: Vector2 = _pick_spawn_position(is_illusion)
-	var enemy: CharacterBody2D = _gnarlhorn_scene.instantiate() as CharacterBody2D
+	var enemy: CharacterBody2D = _trolloc_scene.instantiate() as CharacterBody2D
 	enemy.position = spawn_pos
 	enemy.configure(is_illusion, effects_root)
-	enemy.died.connect(_on_gnarlhorn_died)
+	enemy.died.connect(_on_trolloc_died)
 	ysort.add_child(enemy)
 	if is_illusion:
 		_active_illusions += 1
@@ -182,7 +182,7 @@ func _pick_spawn_position(near_player: bool) -> Vector2:
 	if markers.is_empty():
 		return Vector2(-750, 0)
 	if near_player and is_instance_valid(player):
-		# Spawn false Gnarlhorns just beyond lantern light around Corin
+		# Spawn false Trollocs just beyond lantern light around Rand
 		for _i in range(6):
 			var ang: float = randf() * TAU
 			var pos: Vector2 = player.global_position + Vector2(cos(ang), sin(ang)) * randf_range(340.0, 480.0)
@@ -192,7 +192,7 @@ func _pick_spawn_position(near_player: bool) -> Vector2:
 	return chosen.global_position + Vector2(randf_range(-36, 36), randf_range(-36, 36))
 
 
-func _on_gnarlhorn_died(_enemy: Node2D, was_illusion: bool) -> void:
+func _on_trolloc_died(_enemy: Node2D, was_illusion: bool) -> void:
 	if was_illusion:
 		_active_illusions = maxi(0, _active_illusions - 1)
 		return
@@ -201,7 +201,7 @@ func _on_gnarlhorn_died(_enemy: Node2D, was_illusion: bool) -> void:
 	if _alive_real_in_wave <= 0 and _to_spawn_in_wave <= 0 and not GameState.is_game_over:
 		if _wave_idx + 1 >= wave_sizes.size():
 			if _villagers_alive >= 1:
-				GameState.trigger_game_over(true, "Dawn breaks over Frostfall. %d of %d villagers survived." % [_villagers_alive, _villagers_total])
+				GameState.trigger_game_over(true, "Dawn breaks over Winternight. %d of %d villagers survived." % [_villagers_alive, _villagers_total])
 		else:
 			_waiting_for_next_wave = true
 			_rest_timer = wave_rest_duration

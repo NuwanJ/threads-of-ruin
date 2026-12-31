@@ -1,0 +1,94 @@
+{
+  "anims": [
+    {
+      "key": "trolloc_death",
+      "type": "frame",
+      "frameRate": 19,
+      "repeat": 0,
+      "frames": [
+        {
+          "key": "trolloc_death__f000",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f001",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f002",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f003",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f004",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f005",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f006",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f007",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f008",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f009",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f010",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f011",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f012",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f013",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f014",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f015",
+          "frame": "__BASE"
+        },
+        {
+          "key": "trolloc_death__f016",
+          "frame": "__BASE"
+        }
+      ]
+    }
+  ],
+  "textureSize": [
+    512,
+    256
+  ],
+  "contentBox": [
+    127,
+    112,
+    385,
+    252
+  ],
+  "origin": [
+    0.5,
+    0.9844
+  ]
+}

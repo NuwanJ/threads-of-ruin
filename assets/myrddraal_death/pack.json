@@ -1,0 +1,106 @@
+{
+  "myrddraal_death": {
+    "files": [
+      {
+        "type": "image",
+        "key": "myrddraal_death__f000",
+        "url": "assets/myrddraal_death/frame_000.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f001",
+        "url": "assets/myrddraal_death/frame_001.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f002",
+        "url": "assets/myrddraal_death/frame_002.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f003",
+        "url": "assets/myrddraal_death/frame_003.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f004",
+        "url": "assets/myrddraal_death/frame_004.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f005",
+        "url": "assets/myrddraal_death/frame_005.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f006",
+        "url": "assets/myrddraal_death/frame_006.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f007",
+        "url": "assets/myrddraal_death/frame_007.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f008",
+        "url": "assets/myrddraal_death/frame_008.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f009",
+        "url": "assets/myrddraal_death/frame_009.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f010",
+        "url": "assets/myrddraal_death/frame_010.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f011",
+        "url": "assets/myrddraal_death/frame_011.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f012",
+        "url": "assets/myrddraal_death/frame_012.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f013",
+        "url": "assets/myrddraal_death/frame_013.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f014",
+        "url": "assets/myrddraal_death/frame_014.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f015",
+        "url": "assets/myrddraal_death/frame_015.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f016",
+        "url": "assets/myrddraal_death/frame_016.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f017",
+        "url": "assets/myrddraal_death/frame_017.png"
+      },
+      {
+        "type": "image",
+        "key": "myrddraal_death__f018",
+        "url": "assets/myrddraal_death/frame_018.png"
+      },
+      {
+        "type": "animation",
+        "key": "myrddraal_death__anims",
+        "url": "assets/myrddraal_death/animation.json"
+      }
+    ]
+  }
+}

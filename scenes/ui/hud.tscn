@@ -306,7 +306,7 @@ theme_override_constants/separation = 14
 visible = false
 layout_mode = 2
 focus_mode = 0
-text = "Continue to The Ford"
+text = "Continue to Taren Ferry"
 
 [node name="RestartButton" type="Button" parent="EndOverlay/CenterBox/EndPanel/EndCol/ButtonRow"]
 layout_mode = 2
@@ -318,7 +318,7 @@ layout_mode = 2
 focus_mode = 0
 text = "Title Screen"
 
-[node name="GroveChoiceOverlay" type="ColorRect" parent="."]
+[node name="SteddingChoiceOverlay" type="ColorRect" parent="."]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -327,7 +327,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.02, 0.04, 0.06, 0.82)
 
-[node name="CenterBox" type="CenterContainer" parent="GroveChoiceOverlay"]
+[node name="CenterBox" type="CenterContainer" parent="SteddingChoiceOverlay"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -335,36 +335,36 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ChoicePanel" type="PanelContainer" parent="GroveChoiceOverlay/CenterBox"]
+[node name="ChoicePanel" type="PanelContainer" parent="SteddingChoiceOverlay/CenterBox"]
 custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 
-[node name="ChoiceCol" type="VBoxContainer" parent="GroveChoiceOverlay/CenterBox/ChoicePanel"]
+[node name="ChoiceCol" type="VBoxContainer" parent="SteddingChoiceOverlay/CenterBox/ChoicePanel"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ChoiceTitle" type="Label" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
+[node name="ChoiceTitle" type="Label" parent="SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
 layout_mode = 2
-text = "Edge of the Ancient Grove"
+text = "Edge of the Stedding"
 horizontal_alignment = 1
 
-[node name="ChoiceDesc" type="Label" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
+[node name="ChoiceDesc" type="Label" parent="SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
 layout_mode = 2
-text = "Behind you on the ruined hillside, fleeing villagers cry out as Gnarlhorns close in.\n\nStep inside the Ancient Grove and you will be safe forever — neither the beasts nor the Taint can follow, yet the Source will fall silent.\n\nOr turn back and face one last onslaught to save them."
+text = "Behind you on the ruined hillside, fleeing villagers cry out as Trollocs close in.\n\nStep inside the Stedding and you will be safe forever — neither the beasts nor the Taint can follow, yet the Source will fall silent.\n\nOr turn back and face one last onslaught to save them."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ChoiceRow" type="HBoxContainer" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
+[node name="ChoiceRow" type="HBoxContainer" parent="SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol"]
 layout_mode = 2
 alignment = 1
 theme_override_constants/separation = 18
 
-[node name="EnterGroveButton" type="Button" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow"]
+[node name="EnterSteddingButton" type="Button" parent="SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow"]
 layout_mode = 2
 focus_mode = 0
-text = "Enter the Grove (Refuge)"
+text = "Enter the Stedding (Refuge)"
 
-[node name="TurnBackButton" type="Button" parent="GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow"]
+[node name="TurnBackButton" type="Button" parent="SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow"]
 layout_mode = 2
 focus_mode = 0
 text = "Turn Back & Save Them"

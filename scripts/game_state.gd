@@ -12,8 +12,8 @@ signal shake_requested(strength: float, duration: float)
 signal shiver_requested(duration: float)
 signal game_ended(won: bool, reason: String)
 signal banner_requested(title: String, subtitle: String, duration: float)
-signal grove_choice_requested()
-signal grove_choice_made(entered_grove: bool)
+signal stedding_choice_requested()
+signal stedding_choice_made(entered_stedding: bool)
 
 enum ThreadType {
 	FIRE = 1,
@@ -29,7 +29,7 @@ const TAINT_PER_WEAVE: float = 1.0
 enum Difficulty {
 	SOLDIER = 0,
 	DEDICATED = 1,
-	ASHWARDEN = 2,
+	ASHAMAN = 2,
 }
 
 const DIFFICULTY_CONFIGS: Array[Dictionary] = [
@@ -43,8 +43,8 @@ const DIFFICULTY_CONFIGS: Array[Dictionary] = [
 		"windup_mult": 1.20,
 		"spawn_interval_mult": 1.22,
 		"wave_extra": -1,
-		"binder_cd_mult": 1.22,
-		"binder_warn_mult": 1.15,
+		"red_sister_cd_mult": 1.22,
+		"red_sister_warn_mult": 1.15,
 	},
 	{
 		"id": "dedicated",
@@ -56,12 +56,12 @@ const DIFFICULTY_CONFIGS: Array[Dictionary] = [
 		"windup_mult": 1.0,
 		"spawn_interval_mult": 1.0,
 		"wave_extra": 0,
-		"binder_cd_mult": 1.0,
-		"binder_warn_mult": 1.0,
+		"red_sister_cd_mult": 1.0,
+		"red_sister_warn_mult": 1.0,
 	},
 	{
-		"id": "ashwarden",
-		"name": "Ashwarden",
+		"id": "ashaman",
+		"name": "Asha'man",
 		"tier": "Hard",
 		"summary": "Relentless darkness  •  1.30× enemy damage  •  Faster strikes & larger waves",
 		"damage_mult": 1.30,
@@ -69,8 +69,8 @@ const DIFFICULTY_CONFIGS: Array[Dictionary] = [
 		"windup_mult": 0.84,
 		"spawn_interval_mult": 0.80,
 		"wave_extra": 2,
-		"binder_cd_mult": 0.82,
-		"binder_warn_mult": 0.88,
+		"red_sister_cd_mult": 0.82,
+		"red_sister_warn_mult": 0.88,
 	},
 ]
 
@@ -78,18 +78,18 @@ const DIFFICULTY_CONFIGS: Array[Dictionary] = [
 const LEVELS: Array[Dictionary] = [
 	{
 		"id": "level_1",
-		"name": "Frostfall",
-		"scene": "res://scenes/levels/level_1_frostfall.tscn",
+		"name": "Winternight",
+		"scene": "res://scenes/levels/level_1_winternight.tscn",
 	},
 	{
 		"id": "level_2",
-		"name": "The Ford",
-		"scene": "res://scenes/levels/level_2_the_ford.tscn",
+		"name": "Taren Ferry",
+		"scene": "res://scenes/levels/level_2_taren_ferry.tscn",
 	},
 	{
 		"id": "level_3",
-		"name": "The Ancient Grove",
-		"scene": "res://scenes/levels/level_3_ancient_grove.tscn",
+		"name": "The Stedding",
+		"scene": "res://scenes/levels/level_3_stedding.tscn",
 	},
 ]
 
@@ -115,8 +115,8 @@ var weaves_cast: int = 0
 
 # Level 2 & 3 mechanics state
 var source_silenced_timer: float = 0.0
-var in_ancient_grove: bool = false
-var binder_hits: int = 0
+var in_stedding: bool = false
+var red_sister_hits: int = 0
 
 
 func set_difficulty(diff_idx: int) -> void:
@@ -162,14 +162,14 @@ func get_wave_size_delta() -> int:
 	return int(cfg.get("wave_extra", 0))
 
 
-func get_binder_cooldown_multiplier() -> float:
+func get_red_sister_cooldown_multiplier() -> float:
 	var cfg: Dictionary = get_difficulty_config()
-	return float(cfg.get("binder_cd_mult", 1.0))
+	return float(cfg.get("red_sister_cd_mult", 1.0))
 
 
-func get_binder_warn_multiplier() -> float:
+func get_red_sister_warn_multiplier() -> float:
 	var cfg: Dictionary = get_difficulty_config()
-	return float(cfg.get("binder_warn_mult", 1.0))
+	return float(cfg.get("red_sister_warn_mult", 1.0))
 
 
 func _process(delta: float) -> void:
@@ -199,8 +199,8 @@ func reset_run() -> void:
 	enemies_slain = 0
 	weaves_cast = 0
 	source_silenced_timer = 0.0
-	in_ancient_grove = false
-	binder_hits = 0
+	in_stedding = false
+	red_sister_hits = 0
 	health_changed.emit(player_health, MAX_HEALTH)
 	taint_changed.emit(taint)
 	channelling_changed.emit(false)
@@ -221,8 +221,8 @@ func prepare_level_transition(next_level_idx: int, carry_taint: bool = true) -> 
 	end_reason = ""
 	ending_title = ""
 	source_silenced_timer = 0.0
-	in_ancient_grove = false
-	binder_hits = 0
+	in_stedding = false
+	red_sister_hits = 0
 
 
 func start_mission(level_idx: int) -> void:
@@ -242,8 +242,8 @@ func init_level_state(level_idx: int) -> void:
 	end_reason = ""
 	ending_title = ""
 	source_silenced_timer = 0.0
-	in_ancient_grove = false
-	binder_hits = 0
+	in_stedding = false
+	red_sister_hits = 0
 	health_changed.emit(player_health, MAX_HEALTH)
 	taint_changed.emit(taint)
 	channelling_changed.emit(false)
@@ -252,7 +252,7 @@ func init_level_state(level_idx: int) -> void:
 
 
 func can_channel() -> bool:
-	return not is_game_over and source_silenced_timer <= 0.0 and not in_ancient_grove
+	return not is_game_over and source_silenced_timer <= 0.0 and not in_stedding
 
 
 func silence_source(duration: float) -> void:
@@ -262,11 +262,11 @@ func silence_source(duration: float) -> void:
 	set_channelling(false)
 
 
-func set_in_ancient_grove(inside: bool) -> void:
-	if in_ancient_grove == inside:
+func set_in_stedding(inside: bool) -> void:
+	if in_stedding == inside:
 		return
-	in_ancient_grove = inside
-	if in_ancient_grove:
+	in_stedding = inside
+	if in_stedding:
 		set_channelling(false)
 
 
@@ -280,7 +280,7 @@ func add_taint(amount: float) -> void:
 	if new_bucket > prev_bucket and taint < MAX_TAINT:
 		request_shake(9.0, 0.35)
 	if taint >= MAX_TAINT:
-		trigger_game_over(false, "Corin's mind shatters beneath the oily dark of the Source.")
+		trigger_game_over(false, "Rand's mind shatters beneath the oily dark of the Source.")
 
 
 func damage_player(amount: int) -> void:
@@ -291,7 +291,7 @@ func damage_player(amount: int) -> void:
 	var shake_mag: float = clampf(6.0 + float(amount) * 0.2, 7.0, 14.0)
 	request_shake(shake_mag, 0.25)
 	if player_health <= 0:
-		trigger_game_over(false, "Corin Hale has fallen to the darkness.")
+		trigger_game_over(false, "Rand al'Thor has fallen to the darkness.")
 
 
 func set_channelling(active: bool) -> void:
@@ -421,12 +421,12 @@ func get_thread_color(thread_type: int) -> Color:
 
 func get_current_level_scene() -> String:
 	var entry: Dictionary = LEVELS[clampi(current_level_index, 0, LEVELS.size() - 1)]
-	return str(entry.get("scene", "res://scenes/levels/level_1_frostfall.tscn"))
+	return str(entry.get("scene", "res://scenes/levels/level_1_winternight.tscn"))
 
 
 func get_current_level_name() -> String:
 	var entry: Dictionary = LEVELS[clampi(current_level_index, 0, LEVELS.size() - 1)]
-	return str(entry.get("name", "Frostfall"))
+	return str(entry.get("name", "Winternight"))
 
 
 func has_next_level() -> bool:
