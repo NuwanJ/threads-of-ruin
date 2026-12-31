@@ -1,0 +1,81 @@
+{
+  "red_sister_cast": {
+    "files": [
+      {
+        "type": "image",
+        "key": "red_sister_cast__f000",
+        "url": "assets/red_sister_cast/frame_000.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f001",
+        "url": "assets/red_sister_cast/frame_001.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f002",
+        "url": "assets/red_sister_cast/frame_002.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f003",
+        "url": "assets/red_sister_cast/frame_003.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f004",
+        "url": "assets/red_sister_cast/frame_004.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f005",
+        "url": "assets/red_sister_cast/frame_005.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f006",
+        "url": "assets/red_sister_cast/frame_006.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f007",
+        "url": "assets/red_sister_cast/frame_007.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f008",
+        "url": "assets/red_sister_cast/frame_008.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f009",
+        "url": "assets/red_sister_cast/frame_009.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f010",
+        "url": "assets/red_sister_cast/frame_010.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f011",
+        "url": "assets/red_sister_cast/frame_011.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f012",
+        "url": "assets/red_sister_cast/frame_012.png"
+      },
+      {
+        "type": "image",
+        "key": "red_sister_cast__f013",
+        "url": "assets/red_sister_cast/frame_013.png"
+      },
+      {
+        "type": "animation",
+        "key": "red_sister_cast__anims",
+        "url": "assets/red_sister_cast/animation.json"
+      }
+    ]
+  }
+}

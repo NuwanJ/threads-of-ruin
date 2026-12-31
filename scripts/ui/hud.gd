@@ -22,11 +22,11 @@ extends CanvasLayer
 @onready var next_level_btn: Button = $EndOverlay/CenterBox/EndPanel/EndCol/ButtonRow/NextLevelButton
 @onready var restart_btn: Button = $EndOverlay/CenterBox/EndPanel/EndCol/ButtonRow/RestartButton
 @onready var title_btn: Button = $EndOverlay/CenterBox/EndPanel/EndCol/ButtonRow/TitleButton
-@onready var grove_choice_overlay: ColorRect = $GroveChoiceOverlay
-@onready var grove_choice_title: Label = $GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceTitle
-@onready var grove_choice_desc: Label = $GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceDesc
-@onready var enter_grove_btn: Button = $GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow/EnterGroveButton
-@onready var turn_back_btn: Button = $GroveChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow/TurnBackButton
+@onready var stedding_choice_overlay: ColorRect = $SteddingChoiceOverlay
+@onready var stedding_choice_title: Label = $SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceTitle
+@onready var stedding_choice_desc: Label = $SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceDesc
+@onready var enter_stedding_btn: Button = $SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow/EnterSteddingButton
+@onready var turn_back_btn: Button = $SteddingChoiceOverlay/CenterBox/ChoicePanel/ChoiceCol/ChoiceRow/TurnBackButton
 
 var _vignette_mat: ShaderMaterial = null
 var _banner_timer: float = 0.0
@@ -40,7 +40,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	root_control.theme = UITheme.get_theme()
 	end_overlay.theme = UITheme.get_theme()
-	grove_choice_overlay.theme = UITheme.get_theme()
+	stedding_choice_overlay.theme = UITheme.get_theme()
 
 	_style_hud()
 	_setup_vignette()
@@ -56,16 +56,16 @@ func _ready() -> void:
 	GameState.banner_requested.connect(_on_banner_requested)
 	GameState.shiver_requested.connect(_on_shiver_requested)
 	GameState.game_ended.connect(_on_game_ended)
-	GameState.grove_choice_requested.connect(_on_grove_choice_requested)
+	GameState.stedding_choice_requested.connect(_on_stedding_choice_requested)
 
 	next_level_btn.pressed.connect(_on_next_level_pressed)
 	restart_btn.pressed.connect(_on_restart_pressed)
 	title_btn.pressed.connect(_on_title_pressed)
-	enter_grove_btn.pressed.connect(_on_enter_grove_pressed)
+	enter_stedding_btn.pressed.connect(_on_enter_stedding_pressed)
 	turn_back_btn.pressed.connect(_on_turn_back_pressed)
 
 	end_overlay.visible = false
-	grove_choice_overlay.visible = false
+	stedding_choice_overlay.visible = false
 	banner_panel.visible = false
 	status_label.visible = false
 	shiver_overlay.color = Color(0.75, 0.85, 1.0, 0.0)
@@ -104,10 +104,10 @@ func _style_hud() -> void:
 	end_stats.add_theme_font_size_override("font_size", 16)
 	end_stats.add_theme_color_override("font_color", Color(0.78, 0.82, 0.92, 1.0))
 
-	grove_choice_title.add_theme_font_override("font", bold)
-	grove_choice_title.add_theme_font_size_override("font_size", 34)
-	grove_choice_title.add_theme_color_override("font_color", Color(0.78, 0.95, 0.82, 1.0))
-	grove_choice_desc.add_theme_font_size_override("font_size", 18)
+	stedding_choice_title.add_theme_font_override("font", bold)
+	stedding_choice_title.add_theme_font_size_override("font_size", 34)
+	stedding_choice_title.add_theme_color_override("font_color", Color(0.78, 0.95, 0.82, 1.0))
+	stedding_choice_desc.add_theme_font_size_override("font_size", 18)
 
 	controls_hint.add_theme_font_size_override("font_size", 14)
 	controls_hint.add_theme_color_override("font_color", Color(0.84, 0.87, 0.94, 0.92))
@@ -204,7 +204,7 @@ func _on_taint_changed(taint: float) -> void:
 
 func _on_wave_changed(wave_idx: int, total: int, remaining: int) -> void:
 	if wave_idx <= 0:
-		wave_label.text = "Frostfall — Preparing"
+		wave_label.text = "Winternight — Preparing"
 	else:
 		wave_label.text = "Wave %d / %d  •  %d Left" % [wave_idx, total, remaining]
 
@@ -248,25 +248,25 @@ func _on_shiver_requested(duration: float) -> void:
 	_shiver_timer = _shiver_duration
 
 
-func _on_grove_choice_requested() -> void:
-	grove_choice_overlay.visible = true
+func _on_stedding_choice_requested() -> void:
+	stedding_choice_overlay.visible = true
 	get_tree().paused = true
 
 
-func _on_enter_grove_pressed() -> void:
-	grove_choice_overlay.visible = false
+func _on_enter_stedding_pressed() -> void:
+	stedding_choice_overlay.visible = false
 	get_tree().paused = false
-	GameState.grove_choice_made.emit(true)
+	GameState.stedding_choice_made.emit(true)
 
 
 func _on_turn_back_pressed() -> void:
-	grove_choice_overlay.visible = false
+	stedding_choice_overlay.visible = false
 	get_tree().paused = false
-	GameState.grove_choice_made.emit(false)
+	GameState.stedding_choice_made.emit(false)
 
 
 func _on_game_ended(won: bool, reason: String) -> void:
-	grove_choice_overlay.visible = false
+	stedding_choice_overlay.visible = false
 	end_overlay.visible = true
 	if won:
 		end_title.text = GameState.ending_title if not GameState.ending_title.is_empty() else "Dawn Breaks"

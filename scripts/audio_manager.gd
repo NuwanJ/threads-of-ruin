@@ -18,13 +18,13 @@ const SFX_NAMES: Array[String] = [
 	"lightning_charge", "lightning_strike", "burn_cast", "stone_rise",
 	"enemy_hit", "enemy_death", "enemy_attack",
 	"player_hurt", "villager_hurt", "illusion_vanish", "wave_horn",
-	"shadow_step", "link_sever", "binder_chill", "binder_bind", "grove_chime",
+	"shadow_step", "link_sever", "red_sister_chill", "red_sister_bind", "stedding_chime",
 ]
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_current_bgm_path = "res://assets/audio/bgm_frostfall.mp3"
+	_current_bgm_path = "res://assets/audio/bgm_winternight.mp3"
 	_bgm_player = _create_loop_player(_current_bgm_path, -9.0)
 	_roar_player = _create_loop_player("res://assets/audio/source_roar.mp3", -48.0)
 	_whispers_player = _create_loop_player("res://assets/audio/taint_whispers.mp3", -48.0)

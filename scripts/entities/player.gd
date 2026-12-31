@@ -39,12 +39,12 @@ func set_effects_parent(node: Node2D) -> void:
 
 func _setup_animations() -> void:
 	var specs: Array[Dictionary] = [
-		{"name": "idle", "folder": "corin_idle", "loop": true, "default_fps": 10.0},
-		{"name": "run", "folder": "corin_run", "loop": true, "default_fps": 12.0},
-		{"name": "attack", "folder": "corin_attack", "loop": false, "default_fps": 14.0},
-		{"name": "death", "folder": "corin_death", "loop": false, "default_fps": 10.0},
+		{"name": "idle", "folder": "rand_idle", "loop": true, "default_fps": 10.0},
+		{"name": "run", "folder": "rand_run", "loop": true, "default_fps": 12.0},
+		{"name": "attack", "folder": "rand_attack", "loop": false, "default_fps": 14.0},
+		{"name": "death", "folder": "rand_death", "loop": false, "default_fps": 10.0},
 	]
-	var built: Dictionary = AnimLoader.build_sprite_frames(specs, "res://assets/sprites/corin_idle.png")
+	var built: Dictionary = AnimLoader.build_sprite_frames(specs, "res://assets/sprites/rand_idle.png")
 	sprite.sprite_frames = built["sprite_frames"]
 	_anim_meta = built["meta"]
 	sprite.scale = Vector2.ONE
@@ -112,7 +112,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 
-	# Ensure channelling turns off if silenced or inside the Ancient Grove
+	# Ensure channelling turns off if silenced or inside the stedding
 	if GameState.is_channelling and not GameState.can_channel():
 		GameState.set_channelling(false)
 
@@ -121,9 +121,9 @@ func _physics_process(delta: float) -> void:
 		GameState.add_taint(GameState.TAINT_PER_SECOND * delta)
 		source_aura.queue_redraw()
 
-	# Check Duskblade eyeless gaze slow (40% slow at close range)
+	# Check Myrddraal eyeless gaze slow (40% slow at close range)
 	_gaze_slowed = false
-	for db in get_tree().get_nodes_in_group("duskblades"):
+	for db in get_tree().get_nodes_in_group("myrddraal"):
 		if is_instance_valid(db) and db.is_inside_tree() and db.has_method("is_gazing_at"):
 			if db.is_gazing_at(global_position):
 				_gaze_slowed = true
@@ -165,7 +165,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		sprite.modulate.a = 1.0
 
-	# Subtle icy-pale tint when slowed by Duskblade gaze
+	# Subtle icy-pale tint when slowed by Myrddraal gaze
 	if _gaze_slowed:
 		sprite.modulate.r = 0.78
 		sprite.modulate.g = 0.84
@@ -197,14 +197,14 @@ func _physics_process(delta: float) -> void:
 func _update_status_indicator() -> void:
 	var txt: String = ""
 	var col: Color = Color(0.85, 0.88, 0.96, 1.0)
-	if GameState.in_ancient_grove:
-		txt = "ANCIENT GROVE — THE SOURCE IS SILENT"
+	if GameState.in_stedding:
+		txt = "STEDDING — THE SOURCE IS SILENT"
 		col = Color(0.68, 0.92, 0.76, 1.0)
 	elif GameState.source_silenced_timer > 0.0:
 		txt = "SHIELDED FROM THE SOURCE (%.1fs)" % GameState.source_silenced_timer
 		col = Color(0.95, 0.42, 0.46, 1.0)
 	elif _gaze_slowed:
-		txt = "DUSKBLADE GAZE — SLOWED (-40%)"
+		txt = "MYRDDRAAL GAZE — SLOWED (-40%)"
 		col = Color(0.76, 0.78, 0.98, 1.0)
 
 	if txt != _last_status_key:
@@ -241,7 +241,7 @@ func _try_staff_strike() -> void:
 					enemy.take_damage(1, _aim_dir * 220.0, true)
 					hit_any = true
 
-	# Paranoia stakes at 75+ Taint: disguised villagers can be struck if Corin swings at them
+	# Paranoia stakes at 75+ Taint: disguised villagers can be struck if Rand swings at them
 	for villager in get_tree().get_nodes_in_group("villagers"):
 		if not is_instance_valid(villager) or not villager.is_inside_tree():
 			continue

@@ -7,7 +7,7 @@ var _cache: Dictionary = {}
 
 
 func build_sprite_frames(anim_specs: Array[Dictionary], fallback_tex_path: String) -> Dictionary:
-	# anim_specs: [{ "name": "idle", "folder": "corin_idle", "loop": true, "default_fps": 10.0 }]
+	# anim_specs: [{ "name": "idle", "folder": "rand_idle", "loop": true, "default_fps": 10.0 }]
 	var sf := SpriteFrames.new()
 	if sf.has_animation("default"):
 		sf.remove_animation("default")

@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/snow_ground.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/corin_ref.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/gnarlhorn_ref.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rand_ref.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/trolloc_ref.png" id="4"]
 [ext_resource type="Texture2D" path="res://assets/props/lantern_post.png" id="5"]
 
 [node name="TitleScreen" type="Control" groups=["pf_scene"]]
@@ -45,7 +45,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="CorinArt" type="TextureRect" parent="ArtStage"]
+[node name="RandArt" type="TextureRect" parent="ArtStage"]
 modulate = Color(0.95, 0.92, 0.88, 0.9)
 layout_mode = 1
 anchors_preset = 2
@@ -61,7 +61,7 @@ texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="GnarlhornArt" type="TextureRect" parent="ArtStage"]
+[node name="TrollocArt" type="TextureRect" parent="ArtStage"]
 modulate = Color(0.82, 0.86, 0.96, 0.88)
 layout_mode = 1
 anchors_preset = 3
@@ -157,10 +157,10 @@ custom_minimum_size = Vector2(205, 38)
 layout_mode = 2
 text = "Dedicated (Normal)"
 
-[node name="AshwardenButton" type="Button" parent="Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow"]
+[node name="AshamanButton" type="Button" parent="Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow"]
 custom_minimum_size = Vector2(205, 38)
 layout_mode = 2
-text = "Ashwarden (Hard)"
+text = "Asha'man (Hard)"
 
 [node name="DiffDesc" type="Label" parent="Margin/VBox/ContentCol/DifficultyPanel/DiffCol"]
 layout_mode = 2
@@ -187,12 +187,12 @@ text = "MISSION 1"
 
 [node name="NameLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission1Card/Mission1Col"]
 layout_mode = 2
-text = "Frostfall"
+text = "Winternight"
 
 [node name="DescLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission1Card/Mission1Col"]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Defend the three villagers sheltering by the barn through three waves of Gnarlhorns."
+text = "Defend the three villagers sheltering by the barn through three waves of Trollocs."
 autowrap_mode = 3
 
 [node name="PlayButton" type="Button" parent="Margin/VBox/ContentCol/MissionsRow/Mission1Card/Mission1Col"]
@@ -215,12 +215,12 @@ text = "MISSION 2"
 
 [node name="NameLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission2Card/Mission2Col"]
 layout_mode = 2
-text = "The Ford"
+text = "Taren Ferry"
 
 [node name="DescLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission2Card/Mission2Col"]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Cross the dark forest and river to reach the ford while evading or slaying the Duskblade and its linked Gnarlhorn packs."
+text = "Cross the dark forest and the River Taren while evading or slaying the Myrddraal and their linked Trolloc packs."
 autowrap_mode = 3
 
 [node name="PlayButton" type="Button" parent="Margin/VBox/ContentCol/MissionsRow/Mission2Card/Mission2Col"]
@@ -243,12 +243,12 @@ text = "MISSION 3"
 
 [node name="NameLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission3Card/Mission3Col"]
 layout_mode = 2
-text = "The Ancient Grove"
+text = "The Stedding"
 
 [node name="DescLabel" type="Label" parent="Margin/VBox/ContentCol/MissionsRow/Mission3Card/Mission3Col"]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Cross the ruined hillside to the Ancient Grove while evading the Scarlet Binder's invisible weaves and pursuing foes."
+text = "Cross the ruined hillside to the stedding while evading the Red Sister's invisible weaves and pursuing foes."
 autowrap_mode = 3
 
 [node name="PlayButton" type="Button" parent="Margin/VBox/ContentCol/MissionsRow/Mission3Card/Mission3Col"]

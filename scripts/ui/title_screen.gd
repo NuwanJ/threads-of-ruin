@@ -9,7 +9,7 @@ extends Control
 @onready var difficulty_buttons: Array[Button] = [
 	$Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow/SoldierButton,
 	$Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow/DedicatedButton,
-	$Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow/AshwardenButton,
+	$Margin/VBox/ContentCol/DifficultyPanel/DiffCol/DiffRow/AshamanButton,
 ]
 
 @onready var mission_cards: Array[PanelContainer] = [
@@ -82,7 +82,7 @@ func _ready() -> void:
 	controls_label.add_theme_font_size_override("italics_font_size", 14)
 	controls_label.text = (
 		"[b]Controls:[/b]  [b]WASD[/b] Move  •  [b]Mouse[/b] Aim  •  [b]Right Click[/b] Quarterstaff Strike (no Taint)\n"
-		+ "[b]Space / Shift[/b] Toggle Channelling (reveals foes in darkness)  •  Press two threads ([color=#ff5c42][b]1 / Q Fire[/b][/color], [color=#8fd8ff][b]2 / E Air[/b][/color], [color=#d49552][b]3 / R Earth[/b][/color]) + [b]Left Click[/b] to cast.\n"
+		+ "[b]Space / Shift[/b] Toggle Channeling (reveals foes in darkness)  •  Press two threads ([color=#ff5c42][b]1 / Q Fire[/b][/color], [color=#8fd8ff][b]2 / E Air[/b][/color], [color=#d49552][b]3 / R Earth[/b][/color]) + [b]Left Click[/b] to cast.\n"
 		+ "[b]Weaves:[/b]  Fire+Fire [i]Fireball[/i]  •  Air+Air [i]Gust[/i]  •  Earth+Earth [i]Eruption[/i]  •  Fire+Air [i]Lightning[/i]  •  Fire+Earth [i]Burning Ground[/i]  •  Air+Earth [i]Stone Barrier[/i]"
 	)
 

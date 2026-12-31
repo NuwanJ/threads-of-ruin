@@ -2,13 +2,13 @@ class_name WeaveEffects
 extends RefCounted
 
 # Self-contained factory for all 6 weaves + quarterstaff arc + illusion smoke
-# + Fire weave 5s illumination zones + Duskblade/Binder visual cues.
+# + Fire weave 5s illumination zones + Myrddraal/Red Sister visual cues.
 # Fire+Fire: Fireball (3 dmg, small explosion, lights area for 5s)
 # Air+Air: Gust (pushes enemies back, 0 dmg)
 # Earth+Earth: Ground Eruption (2 dmg in circle around player)
 # Fire+Air: Lightning at cursor (4 dmg, 1.0s delay with telegraph, lights area for 5s)
 # Fire+Earth: Burning ground (4.0s duration, 1 dmg/sec, lights area for 5s)
-# Air+Earth: Stone barrier (blocks enemies and Binder line-of-sight for 5.0s)
+# Air+Earth: Stone barrier (blocks enemies and Red Sister line-of-sight for 5.0s)
 
 
 static func _make_light(color: Color, energy: float, scale_val: float) -> PointLight2D:

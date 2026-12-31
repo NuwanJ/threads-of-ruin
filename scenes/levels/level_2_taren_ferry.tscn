@@ -1,0 +1,464 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_2_taren_ferry.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_ground.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/river_water.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/props/ford_crossing.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/props/pine_tree.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/forest_boulder.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/props/lantern_post.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/light_radial.png" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/entities/shadow_patch.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="11"]
+
+[sub_resource type="RectangleShape2D" id="Rect_river_north"]
+size = Vector2(210, 740)
+
+[sub_resource type="RectangleShape2D" id="Rect_river_south"]
+size = Vector2(210, 740)
+
+[sub_resource type="RectangleShape2D" id="Rect_ford_goal"]
+size = Vector2(180, 260)
+
+[sub_resource type="CircleShape2D" id="Circle_tree"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="Circle_boulder"]
+radius = 42.0
+
+[sub_resource type="CircleShape2D" id="Circle_post"]
+radius = 12.0
+
+[sub_resource type="RectangleShape2D" id="Rect_border_h"]
+size = Vector2(2760, 80)
+
+[sub_resource type="RectangleShape2D" id="Rect_border_v"]
+size = Vector2(80, 1680)
+
+[sub_resource type="GDScript" id="GDScript_ford_beacon"]
+script/source = "extends Node2D
+
+var _t: float = 0.0
+
+func _process(delta: float) -> void:
+	_t += delta
+	queue_redraw()
+
+func _draw() -> void:
+	var pulse: float = 0.65 + 0.35 * sin(_t * 3.0)
+	draw_circle(Vector2.ZERO, 68.0, Color(0.95, 0.78, 0.38, 0.10 + 0.08 * pulse))
+	draw_arc(Vector2.ZERO, 56.0 + 6.0 * pulse, 0.0, TAU, 32, Color(0.98, 0.84, 0.46, 0.45 + 0.25 * pulse), 2.8, true)
+"
+
+[node name="Level2TarenFerry" type="Node2D" groups=["pf_scene"]]
+script = ExtResource("1")
+
+[node name="NightModulate" type="CanvasModulate" parent="."]
+color = Color(0.20, 0.26, 0.42, 1)
+
+[node name="ForestGround" type="TextureRect" parent="."]
+z_index = -20
+offset_left = -1500.0
+offset_top = -950.0
+offset_right = 1500.0
+offset_bottom = 950.0
+mouse_filter = 2
+texture = ExtResource("2")
+stretch_mode = 1
+
+[node name="RiverVisual" type="TextureRect" parent="."]
+z_index = -14
+offset_left = 640.0
+offset_top = -950.0
+offset_right = 920.0
+offset_bottom = 950.0
+mouse_filter = 2
+texture = ExtResource("3")
+stretch_mode = 1
+
+[node name="FordCrossing" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(780, 0)
+scale = Vector2(0.86, 1.15)
+texture = ExtResource("4")
+
+[node name="RiverBarriers" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="RiverNorth" type="CollisionShape2D" parent="RiverBarriers"]
+position = Vector2(780, -470)
+shape = SubResource("Rect_river_north")
+
+[node name="RiverSouth" type="CollisionShape2D" parent="RiverBarriers"]
+position = Vector2(780, 470)
+shape = SubResource("Rect_river_south")
+
+[node name="FordGoal" type="Area2D" parent="." groups=["pf_entity"]]
+position = Vector2(1070, 0)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FordGoal"]
+shape = SubResource("Rect_ford_goal")
+
+[node name="BeaconVisual" type="Node2D" parent="FordGoal"]
+z_index = -4
+script = SubResource("GDScript_ford_beacon")
+
+[node name="FordLight" type="PointLight2D" parent="FordGoal"]
+color = Color(1, 0.80, 0.42, 1)
+energy = 1.65
+texture = ExtResource("8")
+texture_scale = 4.2
+
+[node name="ShadowPatches" type="Node2D" parent="."]
+
+[node name="Shadow1" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(-780, -180)
+patch_radius = 96.0
+
+[node name="Shadow2" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(-690, 210)
+patch_radius = 92.0
+
+[node name="Shadow3" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(-430, -140)
+patch_radius = 104.0
+
+[node name="Shadow4" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(-360, 280)
+patch_radius = 98.0
+
+[node name="Shadow5" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(-150, -340)
+patch_radius = 95.0
+
+[node name="Shadow6" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(-110, 40)
+patch_radius = 100.0
+
+[node name="Shadow7" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(110, 190)
+patch_radius = 104.0
+
+[node name="Shadow8" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(170, -210)
+patch_radius = 96.0
+
+[node name="Shadow9" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(310, 390)
+patch_radius = 94.0
+
+[node name="Shadow10" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(470, -60)
+patch_radius = 108.0
+
+[node name="Shadow11" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(490, -340)
+patch_radius = 96.0
+
+[node name="Shadow12" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(480, 240)
+patch_radius = 98.0
+
+[node name="Shadow13" parent="ShadowPatches" instance=ExtResource("10")]
+position = Vector2(-860, 360)
+patch_radius = 90.0
+
+[node name="Effects" type="Node2D" parent="."]
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="YSort" instance=ExtResource("9")]
+position = Vector2(-1100, 0)
+
+[node name="StartLantern" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-1010, -85)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/StartLantern"]
+position = Vector2(0, -64)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/StartLantern"]
+shape = SubResource("Circle_post")
+
+[node name="PointLight2D" type="PointLight2D" parent="YSort/StartLantern"]
+position = Vector2(18, -56)
+color = Color(1, 0.74, 0.36, 1)
+energy = 1.45
+texture = ExtResource("8")
+texture_scale = 3.0
+
+[node name="MidLantern" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-20, -110)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/MidLantern"]
+position = Vector2(0, -64)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/MidLantern"]
+shape = SubResource("Circle_post")
+
+[node name="PointLight2D" type="PointLight2D" parent="YSort/MidLantern"]
+position = Vector2(18, -56)
+color = Color(1, 0.74, 0.36, 1)
+energy = 1.35
+texture = ExtResource("8")
+texture_scale = 2.8
+
+[node name="FordLanternNorth" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(970, -115)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FordLanternNorth"]
+position = Vector2(0, -64)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FordLanternNorth"]
+shape = SubResource("Circle_post")
+
+[node name="PointLight2D" type="PointLight2D" parent="YSort/FordLanternNorth"]
+position = Vector2(18, -56)
+color = Color(1, 0.76, 0.38, 1)
+energy = 1.55
+texture = ExtResource("8")
+texture_scale = 3.2
+
+[node name="FordLanternSouth" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(970, 125)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FordLanternSouth"]
+position = Vector2(0, -64)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FordLanternSouth"]
+shape = SubResource("Circle_post")
+
+[node name="PointLight2D" type="PointLight2D" parent="YSort/FordLanternSouth"]
+position = Vector2(18, -56)
+color = Color(1, 0.76, 0.38, 1)
+energy = 1.55
+texture = ExtResource("8")
+texture_scale = 3.2
+
+[node name="Pine1" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-950, -410)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine1"]
+position = Vector2(0, -90)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine1"]
+shape = SubResource("Circle_tree")
+
+[node name="Pine2" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-960, 420)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine2"]
+position = Vector2(0, -90)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine2"]
+shape = SubResource("Circle_tree")
+
+[node name="Pine3" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-590, -480)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine3"]
+position = Vector2(0, -90)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine3"]
+shape = SubResource("Circle_tree")
+
+[node name="Pine4" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-570, 490)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine4"]
+position = Vector2(0, -90)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine4"]
+shape = SubResource("Circle_tree")
+
+[node name="Pine5" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-210, -520)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine5"]
+position = Vector2(0, -90)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine5"]
+shape = SubResource("Circle_tree")
+
+[node name="Pine6" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-180, 520)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine6"]
+position = Vector2(0, -90)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine6"]
+shape = SubResource("Circle_tree")
+
+[node name="Pine7" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(210, -490)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine7"]
+position = Vector2(0, -90)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine7"]
+shape = SubResource("Circle_tree")
+
+[node name="Pine8" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(220, 530)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine8"]
+position = Vector2(0, -90)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine8"]
+shape = SubResource("Circle_tree")
+
+[node name="Pine9" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(1140, -340)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine9"]
+position = Vector2(0, -90)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine9"]
+shape = SubResource("Circle_tree")
+
+[node name="Pine10" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(1150, 340)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine10"]
+position = Vector2(0, -90)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine10"]
+shape = SubResource("Circle_tree")
+
+[node name="Boulder1" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-690, -20)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Boulder1"]
+position = Vector2(0, -32)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Boulder1"]
+shape = SubResource("Circle_boulder")
+
+[node name="Boulder2" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(-280, -70)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Boulder2"]
+position = Vector2(0, -32)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Boulder2"]
+shape = SubResource("Circle_boulder")
+
+[node name="Boulder3" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(150, -35)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Boulder3"]
+position = Vector2(0, -32)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Boulder3"]
+shape = SubResource("Circle_boulder")
+
+[node name="Boulder4" type="StaticBody2D" parent="YSort" groups=["pf_entity"]]
+position = Vector2(460, 380)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Boulder4"]
+position = Vector2(0, -32)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Boulder4"]
+shape = SubResource("Circle_boulder")
+
+[node name="ArenaBorders" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="TopWall" type="CollisionShape2D" parent="ArenaBorders"]
+position = Vector2(0, -800)
+shape = SubResource("Rect_border_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="ArenaBorders"]
+position = Vector2(0, 800)
+shape = SubResource("Rect_border_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="ArenaBorders"]
+position = Vector2(-1340, 0)
+shape = SubResource("Rect_border_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="ArenaBorders"]
+position = Vector2(1340, 0)
+shape = SubResource("Rect_border_v")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.5
+
+[node name="HUD" parent="." instance=ExtResource("11")]
